@@ -1,0 +1,24 @@
+<button id="btnGet">fetch GET 요청</button>
+<button id="btnPost">fetch POST 요청</button>
+
+<div id="result"></div>
+
+<script>
+// GET 요청
+document.querySelector("#btnGet").onclick = async () => {
+  const res = await fetch("https://web-programming-2025.onrender.com/api/data");
+  const data = await res.json();
+  result.textContent = JSON.stringify(data);
+};
+
+// POST 요청
+document.querySelector("#btnPost").onclick = async () => {
+  const res = await fetch("https://web-programming-2025.onrender.com/api/save", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text: "학생이 보낸 POST 데이터" })
+  });
+  const data = await res.json();
+  result.textContent = JSON.stringify(data);
+};
+</script>
